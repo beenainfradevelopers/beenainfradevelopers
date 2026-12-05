@@ -56,7 +56,8 @@ const leadSource = (lead) => `website:${lead.lang}` + (lead.source ? ` | ${lead.
 
 async function sendEmail(lead, env) {
   const { RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_FROM_EMAIL } = env;
-  if (!RESEND_API_KEY || !LEAD_TO_EMAIL || !LEAD_FROM_EMAIL) throw new Error("email not configured");
+  // env.sendMail is an SMTP sender supplied by the host (see api/lead.js); otherwise Resend is used.
+  if (!env.sendMail && (!RESEND_API_KEY || !LEAD_TO_EMAIL || !LEAD_FROM_EMAIL)) throw new Error("email not configured");
   const rows = [
     ["Name", lead.name], ["Phone", lead.phone], ["Email", lead.email || "-"],
     ["Interested in", lead.interest], ["Message", lead.message || "-"],
@@ -65,6 +66,8 @@ async function sendEmail(lead, env) {
   const html = `<div style="font-family:Arial,sans-serif"><h2>New website lead</h2><table cellpadding="6" style="border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="font-weight:bold;border-bottom:1px solid #eee">${esc(k)}</td><td style="border-bottom:1px solid #eee">${esc(v)}</td></tr>`)
     .join("")}</table></div>`;
+  const subject = `New lead: ${lead.name} - ${lead.interest}`;
+  if (env.sendMail) return env.sendMail({ subject, html, replyTo: lead.email || undefined });
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
@@ -72,7 +75,7 @@ async function sendEmail(lead, env) {
     body: JSON.stringify({
       from: LEAD_FROM_EMAIL,
       to: LEAD_TO_EMAIL.split(",").map((s) => s.trim()),
-      subject: `New lead: ${lead.name} - ${lead.interest}`,
+      subject,
       html,
       reply_to: lead.email || undefined
     })
