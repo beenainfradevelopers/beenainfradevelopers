@@ -17,7 +17,7 @@ export function PageBehaviour() {
     let pref = null;
     try { pref = localStorage.getItem(KEY); } catch { /* storage blocked */ }
     // Only returning visitors on "/" are redirected; crawlers and first visits never are.
-    const path = { "hi-Latn": "hinglish", hi: "hi", mr: "mr" }[pref];
+    const path = { hi: "hi", mr: "mr" }[pref];
     if (location.pathname === "/" && path) {
       location.replace(`/${path}/${location.search}${location.hash}`);
       return;
@@ -186,37 +186,5 @@ export function Finder({ t }) {
       </select>
       <button className="btn btn-gold" type="submit">{t.find_btn}</button>
     </form>
-  );
-}
-
-const rupees = (n) => "\u20b9" + Math.round(n).toLocaleString("en-IN");
-
-/** Standard reducing-balance EMI. An estimate for the visitor, not an offer. */
-export function Emi({ t, wa }) {
-  const [amount, setAmount] = useState(1000000);
-  const [rate, setRate] = useState(9);
-  const [years, setYears] = useState(15);
-  const r = rate / 1200, n = years * 12;
-  const emi = (amount * r) / (1 - Math.pow(1 + r, -n));
-  const row = (id, label, value, set, min, max, step, shown, spoken) => (
-    <div className="range">
-      <label htmlFor={id}>{label}<output>{shown}</output></label>
-      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={spoken} onChange={(e) => set(Number(e.target.value))} />
-    </div>
-  );
-  return (
-    <div className="emi">
-      <div className="emi-inputs">
-        {row("emi-amount", t.emi_amount, amount, setAmount, 100000, 5000000, 50000, rupees(amount), rupees(amount))}
-        {row("emi-rate", t.emi_rate, rate, setRate, 7, 16, 0.25, rate + "%", rate + "%")}
-        {row("emi-years", t.emi_years, years, setYears, 1, 30, 1, years, `${t.emi_years}: ${years}`)}
-      </div>
-      <div className="emi-result">
-        <span>{t.emi_month}</span>
-        <strong aria-live="polite">{rupees(emi)}</strong>
-        <p>{t.emi_note}</p>
-        <a className="btn btn-gold" href={wa} target="_blank" rel="noopener noreferrer">{t.btn_chat}</a>
-      </div>
-    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Emi, Finder, LeadForm, PageBehaviour } from "./Client";
+import { Finder, LeadForm, PageBehaviour } from "./Client";
 import { demo, instagramUrl, jsonLd, LANGS, locales, site, tel, waLink } from "../lib/site";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -27,7 +27,7 @@ export default function Home({ code }) {
   const photos = [
     ["bath", t.alt_bath, t.cap_wash], ["lane", t.alt_lane2, t.cap_rowrooms]
   ];
-  const nav = [["#properties", t.nav_props], ["#emi", t.nav_emi], ["#gallery", t.nav_gallery], ["#construction", t.nav_build], ["#locations", t.nav_loc]];
+  const nav = [["#properties", t.nav_props], ["#gallery", t.nav_gallery], ["#construction", t.nav_build], ["#locations", t.nav_loc]];
 
   return (
     <>
@@ -115,13 +115,6 @@ export default function Home({ code }) {
           </div>
         </section>
 
-        <section id="emi">
-          <div className="wrap">
-            <div className="sec-head"><h2>{t.emi_h}</h2><p>{t.emi_p}</p></div>
-            <Emi t={t} wa={wa} />
-          </div>
-        </section>
-
         <section className="grey" id="gallery">
           <div className="wrap">
             <div className="sec-head"><h2>{t.show_h}</h2><p>{t.show_sub}</p></div>
@@ -154,18 +147,9 @@ export default function Home({ code }) {
         </section>
 
         <section>
-          <div className="wrap two">
-            <div>
-              <h2>{t.why_h}</h2>
-              <dl className="why">{[1, 2, 3, 4].map((i) => <div key={i}><dt>{t[`why${i}_h`]}</dt><dd>{t[`why${i}_p`]}</dd></div>)}</dl>
-            </div>
-            <div className="check">
-              <h2>{t.check_h}</h2>
-              <p>{t.check_p}</p>
-              <ol>{[1, 2, 3].map((i) => <li key={i}><strong>{t[`c${i}_h`]}</strong><span>{t[`c${i}_p`]}</span></li>)}</ol>
-              <a className="btn btn-line" href="https://maharera.maharashtra.gov.in/" {...ext}>{t.rera_link}</a>
-              {real && demo.rera && <p>{t.rera_h}: {demo.rera}</p>}
-            </div>
+          <div className="wrap">
+            <h2>{t.why_h}</h2>
+            <dl className="why">{[1, 2, 3, 4].map((i) => <div key={i}><dt>{t[`why${i}_h`]}</dt><dd>{t[`why${i}_p`]}</dd></div>)}</dl>
           </div>
         </section>
 

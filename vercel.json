@@ -6,6 +6,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/hinglish/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/privacy.html",
       "destination": "/privacy/",
       "permanent": true

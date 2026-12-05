@@ -6,7 +6,7 @@
  */
 const MAX_BODY = 4096;
 const UPSTREAM_TIMEOUT_MS = 8000;
-const LANGS = new Set(["en", "hi-Latn", "hi", "mr"]);
+const LANGS = new Set(["en", "hi", "mr"]);
 const INTERESTS = new Set([
   "Villa plot (land)", "Villa", "Flat", "1 BHK chawl room", "1 RK chawl room",
   "Commercial gala", "Construction services", "Other"

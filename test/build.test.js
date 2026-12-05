@@ -9,7 +9,7 @@ import { checkDeveloper, checkLocaleParity, LANGS } from "../lib/checks.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const site = JSON.parse(read("scripts/site.config.json"));
-const locales = Object.fromEntries(LANGS.map((l) => [l.code, JSON.parse(read(`locales/${l.code === "hi-Latn" ? "hinglish" : l.code}.json`))]));
+const locales = Object.fromEntries(LANGS.map((l) => [l.code, JSON.parse(read(`locales/${l.code}.json`))]));
 const base = site.siteUrl.replace(/\/$/, "");
 const page = (l) => read(`out${l.path}index.html`);
 
