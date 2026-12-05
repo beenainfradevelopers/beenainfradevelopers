@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 72" role="img" aria-label="Beena Infra &amp; Developers">
+  <g>
+    <rect width="68" height="68" x="2" y="2" rx="14" fill="#0E2B33"/>
+    <!-- roof -->
+    <path d="M14 29 L36 12 L58 29" fill="none" stroke="#F4B21B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- B built from two stacked blocks -->
+    <path d="M24 34 H38 a6 6 0 0 1 0 12 H24 Z M24 46 H40 a7 7 0 0 1 0 14 H24 Z" fill="#FFFFFF" fill-rule="evenodd" transform="translate(-1 -3)"/>
+    <rect x="43" y="46" width="6" height="14" rx="1" fill="#F4B21B"/>
+  </g>
+  <text x="84" y="35" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#0E2B33" letter-spacing="0.5">BEENA</text>
+  <text x="84" y="58" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#A87500" letter-spacing="3.2">INFRA &amp; DEVELOPERS</text>
+</svg>

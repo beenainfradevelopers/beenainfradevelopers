@@ -1,0 +1,30 @@
+{
+  "name": "beena-infra-website",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lead-generation website for Beena Infra & Developers, Boisar (Cloudflare Pages)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "next build && node scripts/postbuild.mjs",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "check": "node --check functions/api/lead.js && node --check scripts/postbuild.mjs && node --check scripts/watermark-video.mjs",
+    "predev": "npm run build",
+    "dev": "wrangler pages dev out",
+    "predeploy": "node scripts/guard-deploy.mjs && npm run build",
+    "deploy": "wrangler pages deploy out --project-name beena-infra",
+    "watermark": "node scripts/watermark-video.mjs",
+    "watermark:images": "powershell -ExecutionPolicy Bypass -File scripts/watermark-images.ps1",
+    "dev:next": "next dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

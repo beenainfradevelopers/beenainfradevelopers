@@ -1,0 +1,23 @@
+{
+  "name": "Beena Infra & Developers",
+  "siteUrl": "https://www.example.com",
+  "phoneDigits": "917385922177",
+  "phoneDisplay": "+91 73859 22177",
+  "instagramHandle": "beenainfradevelopers",
+  "developerName": "Vishwajeet Singh",
+  "developerUrl": "",
+  "sampleData": {
+    "_note": "DEMO VALUES. Replace with real ones and set isSample to false. Deploy is blocked while true.",
+    "isSample": true,
+    "address": "Shop 0, Sample Complex, Station Road, Boisar 401501",
+    "rera": "P00000000000",
+    "prices": {
+      "rk": "₹7 lakh",
+      "bhk": "₹11 lakh",
+      "flat": "₹18 lakh",
+      "plot": "₹12 lakh",
+      "villa": "₹35 lakh",
+      "gala": "₹15 lakh"
+    }
+  }
+}
