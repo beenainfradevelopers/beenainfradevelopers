@@ -29,6 +29,12 @@ for (const f of readdirSync(OUT, { recursive: true }).filter((p) => p.endsWith("
   writeFileSync(file, html);
 }
 
+// "optional" keeps a late web font from moving the page after it has been drawn.
+for (const f of readdirSync(OUT, { recursive: true }).filter((p) => p.endsWith(".css"))) {
+  const file = join(OUT, f);
+  writeFileSync(file, readFileSync(file, "utf8").replace(/font-display:\s*swap/g, "font-display:optional"));
+}
+
 const today = new Date().toISOString().slice(0, 10);
 const alternates = [...LANGS.map((l) => [l.code, l.path]), ["x-default", "/"]]
   .map(([c, p]) => `    <xhtml:link rel="alternate" hreflang="${c}" href="${base}${p}"/>\n`).join("");

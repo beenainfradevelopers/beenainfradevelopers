@@ -62,9 +62,9 @@ export default function Home({ code }) {
               </div>
             </div>
             <div className="hero-photos">
-              <img src="/assets/img/room.jpg" alt={t.alt_room} width="474" height="850" fetchPriority="high" />
+              <img src="/assets/img/room.webp" srcSet="/assets/img/room-s.webp 320w, /assets/img/room.webp 474w" sizes="(max-width:900px) 45vw, 220px" alt={t.alt_room} width="474" height="850" fetchPriority="high" />
               <figure>
-                <img src="/assets/img/flat.jpg" alt={t.alt_flat} width="530" height="942" />
+                <img src="/assets/img/flat.webp" srcSet="/assets/img/flat-s.webp 320w, /assets/img/flat.webp 530w" sizes="(max-width:900px) 45vw, 220px" alt={t.alt_flat} width="530" height="942" />
                 <figcaption>{t.hero_cap}</figcaption>
               </figure>
             </div>
@@ -86,7 +86,7 @@ export default function Home({ code }) {
                 <article key={o.id} className={o.img ? "card" : "card card-slim"} data-cat={o.cat}>
                   <div className="media">
                     {o.img
-                      ? <img src={`/assets/img/${o.img}.jpg`} alt={o.h} width="530" height="942" loading="lazy" />
+                      ? <img src={`/assets/img/${o.img}.webp`} alt={o.h} width="530" height="942" loading="lazy" />
                       : <><svg viewBox="0 0 80 72" aria-hidden="true"><path d={DRAWINGS[o.draw]} /></svg><span>{t.photo_req}</span></>}
                   </div>
                   <div className="card-body">
@@ -121,7 +121,7 @@ export default function Home({ code }) {
             <div className="films">
               {[["beena-showcase", "poster", t.vid1_cap], ["beena-flats", "poster-flats", t.vid2_cap]].map(([file, poster, cap]) => (
                 <figure key={file}>
-                  <video controls playsInline preload="metadata" poster={`/assets/video/${poster}.jpg`}>
+                  <video controls playsInline preload="none" poster={`/assets/video/${poster}.jpg`}>
                     <source src={`/assets/video/${file}.mp4`} type="video/mp4" />{t.video_fallback}
                   </video>
                   <figcaption>{cap}</figcaption>
@@ -130,7 +130,7 @@ export default function Home({ code }) {
             </div>
             <div className="shots">
               {photos.map(([f, alt, cap]) => (
-                <figure key={f}><img src={`/assets/img/${f}.jpg`} alt={alt} width="474" height="850" loading="lazy" /><figcaption>{cap}</figcaption></figure>
+                <figure key={f}><img src={`/assets/img/${f}.webp`} alt={alt} width="474" height="850" loading="lazy" /><figcaption>{cap}</figcaption></figure>
               ))}
             </div>
           </div>
