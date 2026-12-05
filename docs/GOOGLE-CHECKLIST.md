@@ -1,6 +1,6 @@
 # Getting the website onto Google
 
-Site address: https://beenainfradevelopers-zzyc.vercel.app
+Site address: https://beenainfradevelopers.vercel.app
 
 ## Done in the website
 - [x] Correct site address in canonical tags, sitemap and robots.txt (was www.example.com)
@@ -12,13 +12,13 @@ Site address: https://beenainfradevelopers-zzyc.vercel.app
 
 ## Your steps, in order
 1. [ ] Publish the latest code (`git push`) and wait for Vercel to show "Ready".
-2. [ ] Open https://beenainfradevelopers-zzyc.vercel.app/sitemap.xml and check it shows the address above.
+2. [ ] Open https://beenainfradevelopers.vercel.app/sitemap.xml and check it shows the address above.
 3. [ ] In https://search.google.com/search-console choose your "URL prefix" property for the address above and click **Verify**.
 4. [ ] Under **Sitemaps**, submit `sitemap.xml`.
 5. [ ] Under **URL inspection**, paste the home page, `/hi/` and `/mr/` one at a time and click **Request indexing**.
 6. [ ] Create a Google Business Profile at https://business.google.com with the same name, address and phone as the website. This is what puts you on Google Maps and local results.
 7. [ ] Add the website link to Instagram, the Business Profile and WhatsApp Business.
-8. [ ] After a few days, check **Pages** in Search Console. Search `site:beenainfradevelopers-zzyc.vercel.app` on Google to see what is listed.
+8. [ ] After a few days, check **Pages** in Search Console. Search `site:beenainfradevelopers.vercel.app` on Google to see what is listed.
 
 Indexing can take from a few days to a few weeks, and Google does not guarantee any ranking position.
 
