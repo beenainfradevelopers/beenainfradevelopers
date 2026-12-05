@@ -9,8 +9,9 @@ export function PageBehaviour() {
     let pref = null;
     try { pref = localStorage.getItem(KEY); } catch { /* storage blocked */ }
     // Only returning visitors on "/" are redirected; crawlers and first visits never are.
-    if (location.pathname === "/" && (pref === "hi" || pref === "mr")) {
-      location.replace(`/${pref}/${location.search}${location.hash}`);
+    const path = { "hi-Latn": "hinglish", hi: "hi", mr: "mr" }[pref];
+    if (location.pathname === "/" && path) {
+      location.replace(`/${path}/${location.search}${location.hash}`);
       return;
     }
     const click = (e) => {

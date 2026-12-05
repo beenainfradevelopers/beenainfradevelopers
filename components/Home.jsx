@@ -65,6 +65,18 @@ export default function Home({ code }) {
           </ul>
         </section>
 
+        <section className="deal" aria-labelledby="deal-h">
+          <div className="wrap deal-box">
+            <h2 id="deal-h">{t.offer_h}</h2>
+            <ul>{["station", "emi", "types", "visit"].map((k) => <li key={k}>{t[`offer_${k}`]}</li>)}</ul>
+            <div className="actions">
+              <a className="btn btn-primary" href="#enquire">{t.visit_btn}</a>
+              <a className="btn btn-plain" href={wa} {...ext}>{t.btn_chat}</a>
+            </div>
+            <p>{t.offer_terms}</p>
+          </div>
+        </section>
+
         <section className="offers tint" id="offerings">
           <div className="wrap">
             <div className="sec-head"><h2>{t.off_h}</h2><p>{t.off_sub}</p></div>
@@ -174,7 +186,7 @@ export default function Home({ code }) {
             <dl>
               <div><dt>{t.call}</dt><dd><a href={tel}>{site.phoneDisplay}</a></dd></div>
               <div><dt>Instagram</dt><dd><a href={instagramUrl} {...ext}>@{site.instagramHandle}</a></dd></div>
-              <div><dt>{t.addr_h}</dt><dd>{(real && demo.address) || t.foot_loc}</dd></div>
+              <div className="wide"><dt>{t.addr_h}</dt><dd>{t.addr1}</dd><dd>{t.addr2}</dd></div>
               {real && demo.rera && <div><dt>{t.rera_h}</dt><dd>{demo.rera}</dd></div>}
             </dl>
           </div>
@@ -184,7 +196,7 @@ export default function Home({ code }) {
       <footer className="foot">
         <div className="wrap">
           <img src="/assets/logo-light.svg" alt={site.name} width="190" height="42" />
-          <p>{t.foot_tag}<br />{t.foot_loc}</p>
+          <p>{t.foot_tag}<br />{t.addr1}<br />{t.addr2}</p>
           <p>
             © {new Date().getFullYear()} {site.name}. <a href="/privacy/">{t.foot_privacy}</a>
             {dev && <><br />{t.foot_dev} {site.developerUrl ? <a href={site.developerUrl} target="_blank" rel="noopener noreferrer author">{dev}</a> : dev}</>}
