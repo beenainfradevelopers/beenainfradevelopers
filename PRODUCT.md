@@ -31,7 +31,7 @@ Sells from its own land, with no broker, and also builds end to end, including e
 ## Capabilities and Constraints
 
 - Offerings: villa plots, villas, flats, 1 RK / 1 BHK chawl rooms, commercial galas, turnkey construction.
-- Three languages at `/`, `/hi/`, `/mr/`; Hindi and Marathi copy still needs native review.
+- Four languages at `/`, `/hinglish/`, `/hi/`, `/mr/`; Hindi and Marathi copy still needs native review.
 - Lead form: name, mobile, optional email, interest, optional message, consent. Option values stay English.
 - Strict security headers and CSP, no third-party trackers, self-hosted fonts.
 - Full SEO: per-language metadata, hreflang, Open Graph, JSON-LD, sitemap, robots.
@@ -47,4 +47,5 @@ Sells from its own land, with no broker, and also builds end to end, including e
 
 - Two portrait videos: `public/assets/video/beena-showcase.mp4` (chawl rooms), `beena-flats.mp4` (flat project).
 - Photos in `public/assets/img/`: room, kitchen, lane, bath (chawl rooms only).
-- Pending from the owner: office address, RERA number, starting prices, more photos or video. Do not invent any of these, and no testimonials or statistics exist.
+- Supplied by the owner (offer to be confirmed before ads run): ₹50,000 down payment, 2 minutes from the station, easy EMI, free site visit; offices at Ameya Park, Navapur Road (E) and Colour City Shop 27, Rani Shigaon Road (W).
+- Pending from the owner: RERA number, starting prices, more photos or video. Do not invent any of these, and no testimonials or statistics exist.

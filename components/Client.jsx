@@ -3,6 +3,14 @@ import { useEffect, useRef, useState } from "react";
 
 const KEY = "beena-lang";
 
+/** Preselects the enquiry type and tells the form, so the choice is shown at its top. */
+function choose(value) {
+  const select = document.getElementById("interest");
+  if (!select) return;
+  select.value = value;
+  window.dispatchEvent(new CustomEvent("beena:pick", { detail: value }));
+}
+
 /** Language preference, one-video-at-a-time, and tile-to-form preselection. */
 export function PageBehaviour() {
   useEffect(() => {
@@ -19,7 +27,7 @@ export function PageBehaviour() {
       if (lang) { try { localStorage.setItem(KEY, lang.dataset.lang); } catch { /* ignore */ } }
       const pick = e.target.closest("[data-pick]");
       const select = document.getElementById("interest");
-      if (pick && select) select.value = pick.dataset.pick;
+      if (pick && select) choose(pick.dataset.pick);
     };
     const play = (e) => {
       document.querySelectorAll("video").forEach((v) => { if (v !== e.target) v.pause(); });
@@ -60,6 +68,13 @@ export function LeadForm({ code, t, wa }) {
   const [done, setDone] = useState(false);
   const loadedAt = useRef(0);
   const thanks = useRef(null);
+  const [picked, setPicked] = useState("");
+  useEffect(() => {
+    const on = (e) => setPicked(e.detail);
+    window.addEventListener("beena:pick", on);
+    return () => window.removeEventListener("beena:pick", on);
+  }, []);
+  const chosen = OPTIONS.find(([v]) => v === picked);
   useEffect(() => { loadedAt.current = Date.now(); }, []);
   useEffect(() => { if (done) thanks.current?.focus(); }, [done]);
 
@@ -108,6 +123,7 @@ export function LeadForm({ code, t, wa }) {
   }
   return (
     <form className="form" method="post" action="/api/lead" noValidate onSubmit={submit}>
+      {chosen && <p className="picked wide" role="status">{t.f_interest}: <strong>{t[chosen[1]]}</strong></p>}
       <div className="field">
         <label htmlFor="name">{t.f_name}</label>
         <input id="name" name="name" autoComplete="name" maxLength={80} required {...aria("name")} />
@@ -125,7 +141,7 @@ export function LeadForm({ code, t, wa }) {
       </div>
       <div className="field">
         <label htmlFor="interest">{t.f_interest}</label>
-        <select id="interest" name="interest" required defaultValue="" {...aria("interest")}>
+        <select id="interest" name="interest" required defaultValue="" onChange={(e) => setPicked(e.target.value)} {...aria("interest")}>
           <option value="">{t.f_select}</option>
           {OPTIONS.map(([v, k]) => <option key={v} value={v}>{t[k]}</option>)}
         </select>
@@ -151,5 +167,56 @@ export function LeadForm({ code, t, wa }) {
         <p className="status" role="status" aria-live="polite">{status}</p>
       </div>
     </form>
+  );
+}
+
+/** Hero finder: choose a type, then land on the enquiry form with it selected. */
+export function Finder({ t }) {
+  const [value, setValue] = useState("1 BHK chawl room");
+  const go = (e) => {
+    e.preventDefault();
+    choose(value);
+    document.getElementById("sheet")?.scrollIntoView();
+  };
+  return (
+    <form className="finder" onSubmit={go} action="#enquire">
+      <label htmlFor="find">{t.find_h}</label>
+      <select id="find" value={value} onChange={(e) => setValue(e.target.value)}>
+        {OPTIONS.map(([v, k]) => <option key={v} value={v}>{t[k]}</option>)}
+      </select>
+      <button className="btn btn-gold" type="submit">{t.find_btn}</button>
+    </form>
+  );
+}
+
+const rupees = (n) => "\u20b9" + Math.round(n).toLocaleString("en-IN");
+
+/** Standard reducing-balance EMI. An estimate for the visitor, not an offer. */
+export function Emi({ t, wa }) {
+  const [amount, setAmount] = useState(1000000);
+  const [rate, setRate] = useState(9);
+  const [years, setYears] = useState(15);
+  const r = rate / 1200, n = years * 12;
+  const emi = (amount * r) / (1 - Math.pow(1 + r, -n));
+  const row = (id, label, value, set, min, max, step, shown, spoken) => (
+    <div className="range">
+      <label htmlFor={id}>{label}<output>{shown}</output></label>
+      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={spoken} onChange={(e) => set(Number(e.target.value))} />
+    </div>
+  );
+  return (
+    <div className="emi">
+      <div className="emi-inputs">
+        {row("emi-amount", t.emi_amount, amount, setAmount, 100000, 5000000, 50000, rupees(amount), rupees(amount))}
+        {row("emi-rate", t.emi_rate, rate, setRate, 7, 16, 0.25, rate + "%", rate + "%")}
+        {row("emi-years", t.emi_years, years, setYears, 1, 30, 1, years, `${t.emi_years}: ${years}`)}
+      </div>
+      <div className="emi-result">
+        <span>{t.emi_month}</span>
+        <strong aria-live="polite">{rupees(emi)}</strong>
+        <p>{t.emi_note}</p>
+        <a className="btn btn-gold" href={wa} target="_blank" rel="noopener noreferrer">{t.btn_chat}</a>
+      </div>
+    </div>
   );
 }
